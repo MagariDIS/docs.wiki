@@ -21,11 +21,7 @@ CSV または Excel ファイルをデータベースにアップロードする
 
 CSV データセットを [GitHub](https://github.com/MagariDIS/docs/tutorial_flights.csv) からコンピューターにダウンロードします。 メニューで、**データ ‣ CSV のアップロード** を選択します。
 
-![](https://superset.apache.org/img/tutorial/upload_a_csv.png)
-
 次に、**テーブル名**を_tutorial\_flights_として入力し、コンピューターからCSVファイルを選択します。
-
-![](https://superset.apache.org/img/tutorial/csv_to_database_configuration.png)
 
 次に、「_Travel Date_」というテキストを**「Parse Dates**」フィールドに入力します。
 
