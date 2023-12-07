@@ -178,7 +178,6 @@ Inline `code` has `back-ticks around` it.
 
 コードブロックは、3 つのバッククォート を持つ行で囲まれるか、4 つのスペースでインデントされます。私は、フェンスで囲まれたコードブロックのみを使用することをお勧めします -- それらはより簡単で、構文の強調表示をサポートするだけです。` ``` `
 
-````
 ```javascript
 var s = "JavaScript syntax highlighting";
 alert(s);
