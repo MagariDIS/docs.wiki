@@ -3,13 +3,11 @@
 DEBIは、データを活用し必要なデータ分析やデータ連携に活用できるに迅速でスマートな意思決定を支援するクラウド型システムです。
 BIツールは、BI＝ビジネスに関するインテリジェンスつまり事業上の意思決定に用いられる知見およびそのためのデータ収集・分析・配布を支える道具の総称です。
 
-は以下を提供します。
+## 操作説明
 
--   データセットを視覚化し、インタラクティブなダッシュボードを作成するための直感的なインターフェイス
--   データセットを抽出して表示するグラフビルダー
-### データアップロード機能[](https://github.com/MagariDIS/docs/wiki#enabling-data-upload-functionality "Direct link to Enabling Data Upload Functionality")の有効化
+### enabling-data-upload-functionality [データアップロード機能](https://github.com/MagariDIS/docs/wiki#enabling-data-upload-functionality "Direct link to Enabling Data Upload Functionality")の有効化
 
-CSV または Excel ファイルをデータベースにアップロードする機能を有効にする必要がある場合があります。次のセクション サンプル データベースでこの機能を有効にする方法について説明します。
+CSV または Excel ファイルをデータベースにアップロードする機能について説明します。
 
 トップメニューで **Data ‣ Databases** を選択します。リストで**サンプル**データベースを見つけ、 \[**編集**\] ボタンを選択します。
 
