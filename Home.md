@@ -1,6 +1,6 @@
 # DEBI とは?
 
-![DEBI_top_screen](databases/DEBI_top_screen.png)
+![DEBI_top_screen](https://github.com/MagariDIS/docs/assets/43691517/97a249a3-d225-41ee-b7d0-f8810ec2c485)
 
 DEBIは、データを活用し必要なデータ分析やデータ連携に活用できるに迅速でスマートな意思決定を支援するクラウド型システムです。
 BIツールは、BI＝ビジネスに関するインテリジェンスつまり事業上の意思決定に用いられる知見およびそのためのデータ収集・分析・配布を支える道具の総称です。
