@@ -70,6 +70,57 @@ DEBI2.0は、DM（データマート）機能を、 PostgreSQL（以降RDBMS）�
 アドホック分析では主に1, 2層のモデルにアクセスし、ルーチン分析やグラフ生成などを行い
 定型業務用データセット抽出については3層のモデルにアクセスすることで効率的なデータ分析を可能にしています。
 
+## 開発フレームワーク
+
+DEBIは、Pythonのウェブ開発フレームワークであるFlaskを採用しており、WSGI（PythonでWebアプリケーションとWebサーバーを接続する際のインターフェース定義）に準拠したアプリケーションとして構築しています。そのため機能開発には、Werkzeug(ヴェルクツォイク) WSGIユーティリティライブラリのお作法に沿って機能を追加する必要があります。また、テンプレートエンジンに「Jinja2」、いわゆるNoSQLデータベースにインメモリデータベース（IMDB）の「redis」を使用しています。
+
+
+#### WSGI（ウィズギー）とは？
+
+Werkzeugは、WSGIアプリケーションを簡単に作成できるライブラリで、インターフェースを統一して、どのフレームワークでも同じように各種サーバーに接続できるようにします。
+
+WSGIアプリケーションの定義として、
+
+-   WSGIアプリケーションは、呼び出し可能なオブジェクトとして定義する。このオブジェクトが呼び出される際、第一引数に環境変数が渡され、第二引数にステータスコードとレスポンスヘッダを受け取る呼び出し可能なオブジェクトが渡される。
+-   第二引数に渡されたオブジェクトを呼び出して、ステータスコードとレスポンスヘッダ情報を渡す。
+-   戻り値として、バイト文字列をyieldするiterableなオブジェクトを返す。
+
+といったものがあります。
+
+#### Werkzeugの役割
+
+Werkzeugは、WSGIを容易に扱えるようにしています。  
+Werkzeugを使わない場合、WSGIアプリケーションを自作してHello, Worldをするには、以下のようなコードを書く必要があります。
+
+```
+def application(environ, start_response):
+    start_response('200 OK', [('Content-Type', 'text/plain')])
+    return ['Hello World!']
+```
+
+これは前述のWSGIアプリケーションの定義を満たしています。  
+一方で、これをWerkzeugを利用して書くと、以下のようになります。
+
+```
+from werkzeug.wrappers import Response
+
+def application(environ, start_response):
+    response = Response('Hello World!', mimetype='text/plain')
+    return response(environ, start_response)
+```
+
+URLのクエリパラメータを受け取る場合は以下のように書けます。
+
+```
+from werkzeug.wrappers import Request, Response
+
+def application(environ, start_response):
+    request = Request(environ)
+    text = 'Hello %s!' % request.args.get('name', 'World')
+    response = Response(text, mimetype='text/plain')
+    return response(environ, start_response)
+```
+
 ---
 
 
